@@ -19,7 +19,7 @@ public class PlayerAttack : MonoBehaviour
     private float currentAttackRotation;
     private void Awake()
     {
-        actions = new PlayerActions();
+        actions = new PlayerActions();      // Initialize Input Action
         animations = GetComponent<PlayerAnimations>();
         playerMovement = GetComponent<PlayerMovement>();
         PlayerMana = GetComponent<PlayerMana>();
