@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Enemy_Reptile
+  m_Controller: {fileID: 9100000, guid: aa048cc567c8b9d41ac1bbe406fe9cdb, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 0bc18de48562f3e4daf9445cad77cbd1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 635841f3740b82142b9f4b1a205a93a2, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2c64ff54ae8df1d4cb1603acf7cfc2b6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 098613a3e256efd4391dc8fc913a623d, type: 2}

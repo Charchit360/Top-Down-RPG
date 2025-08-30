@@ -1,0 +1,42 @@
+using Codice.Client.Common.GameUI;
+using Unity.VisualScripting;
+using UnityEditor;
+using UnityEditor.IMGUI.Controls;
+using UnityEngine;
+
+[CustomEditor(typeof(Waypoint))] 
+public class WaypointEditor : Editor
+{
+
+    private Waypoint WaypointTarget => target as Waypoint;
+
+    private void OnSceneGUI()
+    {
+        if(WaypointTarget.Points.Length <=0) return;
+
+        Handles.color = Color.red;  
+        for (int i = 0; i < WaypointTarget.Points.Length; i++)
+        {
+            EditorGUI.BeginChangeCheck();
+
+            Vector3 currentPoint = WaypointTarget.EntityPosition + WaypointTarget.Points[i];
+            Vector3 newPosition = Handles.FreeMoveHandle(currentPoint, 0.5f,Vector3.one*0.5f,Handles.SphereHandleCap);
+
+            GUIStyle text = new GUIStyle();
+            text.normal.textColor = Color.black;
+            text.fontSize = 16;
+            text.fontStyle = FontStyle.Bold;
+            Vector3 textPos = new Vector3(0.2f, -0.2f);
+            Handles.Label(currentPoint + textPos, $"{i + 1}", text);
+
+            if (EditorGUI.EndChangeCheck())
+            {
+                Undo.RecordObject(target, "free move");
+                WaypointTarget.Points[i] = newPosition - WaypointTarget.EntityPosition;
+            }
+        }
+
+    }
+    
+    
+}
